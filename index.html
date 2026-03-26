@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Playboy Accessories</title>
+<style>
+  /* Basic Reset & Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+  * {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #0b0b0b;
+    color: #f0f0f0;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Gradient Theme Colors */
+  :root {
+    --grad-yellow-red-orange: linear-gradient(45deg, #FFDD00, #FF4200, #FF7A00);
+    --yellow: #FFDD00;
+    --red: #FF4200;
+    --orange: #FF7A00;
+    --glow-shadow: 0 0 8px var(--orange);
+  }
+
+  /* Navbar */
+  header {
+    position: sticky;
+    top: 0;
+    background: #0b0b0bcc;
+    backdrop-filter: saturate(180%) blur(10px);
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 0.7);
+  }
+  nav {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+  }
+  nav h1 {
+    background: var(--grad-yellow-red-orange);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 900;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    cursor: default;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+  nav ul li {
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+  }
+  nav ul li:hover {
+    background: var(--grad-yellow-red-orange);
+    color: #000;
+  }
+  /* Sticky Navbar Glow on Scroll */
+  header.scrolled nav h1,
+  header.scrolled nav ul li:hover {
+    box-shadow: var(--glow-shadow);
+  }
+
+  /* Sections */
+  section {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+  }
+  /* Home Section */
+  #home {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    text-align: center;
+  }
+  #home h2 {
+    font-size: 3rem;
+    background: var(--grad-yellow-red-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+  #home p {
+    font-size: 1.2rem;
+    max-width: 650px;
+    color: #ccc;
+  }
+
+  /* Products Section */
+  #products {
+    margin-top: 3rem;
+  }
+  #products h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: var(--grad-yellow-red-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(320px, 1fr));
+    gap: 2rem;
+  }
+  .product-card {
+    background: #1a1a1a;
+    border-radius: 12px;
+    box-shadow: 0 0 12px #4e2b00aa;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s ease, box-shadow 0.4s ease;
+  }
+  .product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--orange);
+  }
+
+  /* Image Slider */
+  .slider {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .slider img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+  .slider:hover img {
+    transform: scale(1.1);
+  }
+  .slider-buttons {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 10px;
+  }
+  .slider-buttons button {
+    background: var(--orange);
+    border: none;
+    padding: 0.2rem 0.5rem;
+    border-radius: 50%;
+    color: #000;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+  }
+  .slider-buttons button:hover {
+    opacity: 1;
+  }
+
+  /* Product Info */
+  .product-info {
+    margin-top: 1rem;
+    color: #fff;
+  }
+  .product-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: var(--grad-yellow-red-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  .price-offer {
+    font-size: 1.1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.6rem;
+  }
+  .price {
+    font-weight: 700;
+  }
+  .old-price {
+    text-decoration: line-through;
+    color: #aaa;
+  }
+  .discount {
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  .coupon-code {
+    font-size: 0.9rem;
+    background: var(--yellow);
+    color: #000;
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 0.6rem;
+  }
+  /* Star Rating */
+  .stars {
+    color: #ffd700;
+    margin-bottom: 0.6rem;
+    font-size: 1.1rem;
+  }
+  /* Buttons */
+  .button-group {
+    display: flex;
+    gap: 1rem;
+  }
+  button.add-cart, button.buy-now {
+    flex: 1;
+    padding: 0.7rem 0;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: background 0.3s ease, box-shadow 0.4s ease;
+  }
+  button.add-cart {
+    background: var(--yellow);
+    color: #000;
+  }
+  button.add-cart:hover {
+    background: var(--orange);
+    box-shadow: var(--glow-shadow);
+    color: #fff;
+  }
+  button.buy-now {
+    background: var(--red);
+    color: #fff;
+  }
+  button.buy-now:hover {
+    background: var(--orange);
+    box-shadow: var(--glow-shadow);
+  }
+
+  /* Product Description */
+  .product-description {
+    margin-top: 0.7rem;
+    font-size: 0.95rem;
+    color: #ccc;
+    line-height: 1.4;
+    min-height: 70px;
+  }
+
+  /* Cart Section */
+  #cart {
+    background: #121212d6;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+  }
+  #cart h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    background: var(--grad-yellow-red-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .cart-items {
+    margin-bottom: 1.2rem;
+  }
+  .cart-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #333;
+    align-items: center;
+  }
+  .cart-item img {
+    width: 80px;
+    border-radius: 8px;
+  }
+  .cart-item-details {
+    flex: 1;
+    color: #eee;
+  }
+  .cart-item-name {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .quantity-control button {
+    background: var(--orange);
+    border: none;
+    padding: 0.2rem 0.7rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #000;
+    transition: opacity 0.3s ease;
+  }
+  .quantity-control button:hover {
+    opacity: 0.85;
+  }
+  .quantity-display {
+    min-width: 25px;
+    text-align: center;
+  }
+  .total-amount {
+    font-size: 1.4rem;
+    font-weight: 900;
+    text-align: right;
+    margin-top: 1rem;
+  }
+
+  /* Payment UI */
+  #payment {
+    background: #1f1f1f;
+    margin-top: 2rem;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+  }
+  #payment h3 {
+    font-size: 1.8rem;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+  }
+  .payment-methods {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .payment-option {
+    background: #2c2c2c;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #ddd;
+    font-weight: 700;
+    min-width: 150px;
+    text-align: center;
+    box-shadow: 0 0 8px transparent;
+    transition: box-shadow 0.3s ease;
+  }
+  .payment-option:hover, .payment-option.active {
+    box-shadow: 0 0 10px var(--orange);
+    color: var(--yellow);
+    background: #3a2a00;
+  }
+
+  /* Customer Feedback */
+  #reviews {
+    padding: 2rem;
+  }
+  #reviews h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    background: var(--grad-yellow-red-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+  }
+  .review-grid {
+    display: grid;
+    gap: 1.2rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .review-card {
+    background: #1f1f1f;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 0 5px #4e2b00bb;
+  }
+  .review-header {
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    color: #ffbb36;
+  }
+  .review-stars {
+    color: #ffd700;
+  }
+  .review-text {
+    font-size: 0.95rem;
+    color: #ddd;
+    line-height: 1.3;
+  }
+
+  /* Instagram Section */
+  #instagram {
+    text-align: center;
+    margin: 2rem 0;
+  }
+  #instagram a {
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  #instagram a svg {
+    fill: var(--orange);
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Settings Page */
+  #settings {
+    padding: 1rem 2rem;
+  }
+  #settings h2 {
+    background: var(--grad-yellow-red-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+  }
+  .settings-list {
+    list-style: none;
+    color: #eee;
+    font-size: 1.1rem;
+  }
+  .settings-list li {
+    margin: 1rem 0;
+    cursor: pointer;
+    padding: 0.5rem;
+    background: #1b1b1b;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+  }
+  .settings-list li:hover {
+    background: var(--orange);
+    color: #000;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 4rem;
+    background: #0a0a0a;
+    text-align: center;
+    padding: 1rem 1rem;
+    font-size: 0.9rem;
+    color: #555;
+  }
+
+  /* Responsive mobile Nav adjustment */
+  @media (max-width: 500px) {
+    nav ul {
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <nav>
+    <h1>Playboy Accessories</h1>
+    <ul>
+      <li onclick="scrollToSection('home')">Home</li>
+      <li onclick="scrollToSection('products')">Products</li>
+      <li onclick="scrollToSection('cart')">Cart</li>
+      <li onclick="scrollToSection('settings')">Settings</li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- Home -->
+  <section id="home">
+    <h2>Luxury Men's Accessories</h2>
+    <p>Discover premium style and unmatched durability in our exclusive collection of men's accessories. Elevate your everyday look with Playboy Accessories.</p>
+  </section>
+
+  <!-- Products -->
+  <section id="products">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card" data-product-id="1">
+        <div class="slider" id="slider-1">
+          <img src="https://i.imgur.com/fDxt6db.jpg" alt="Pendant Trio" />
+          <img src="https://i.imgur.com/2TWZp0l.jpg" alt="Pendant Trio Alt" style="display:none" />
+          <img src="https://i.imgur.com/dj3pkji.jpg" alt="Pendant Trio Close" style="display:none" />
+          <div class="slider-buttons">
+            <button onclick="slidePrev(1)">&#10094;</button>
+            <button onclick="slideNext(1)">&#10095;</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Elegant Black Pendant Necklace</div>
+          <div class="price-offer">
+            <div class="price">₹599</div>
+            <div class="discount">30% OFF</div>
+          </div>
+          <div class="coupon-code">Use Code: NEW100</div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <div class="product-description">
+            Elevate your style with this luxurious black pendant necklace designed for the modern man. Blending durability with an edgy streetwear flair, it’s perfect for those who value trendsetting accessories that last.
+          </div>
+          <div class="button-group">
+            <button class="add-cart" onclick="addToCart(1)">Add to Cart</button>
+            <button class="buy-now" onclick="buyNow(1)">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-product-id="2">
+        <div class="slider" id="slider-2">
+          <img src="https://i.imgur.com/KPbVxaS.jpg" alt="Black Pendant Jewelry" />
+          <img src="https://i.imgur.com/O9cu02z.jpg" alt="Octagonal Pendant Close" style="display:none" />
+          <img src="https://i.imgur.com/t0Mk9Vs.jpg" alt="Octagonal Chain Full" style="display:none" />
+          <div class="slider-buttons">
+            <button onclick="slidePrev(2)">&#10094;</button>
+            <button onclick="slideNext(2)">&#10095;</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Premium Octagonal Pendant Chain</div>
+          <div class="price-offer">
+            <div class="price">₹599</div>
+            <div class="discount">30% OFF</div>
+          </div>
+          <div class="coupon-code">Use Code: NEW100</div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="product-description">
+            Make a bold statement with this premium octagonal black pendant chain. Crafted with care, its sleek design and enduring quality ensure you stand out with a look that’s both classic and contemporary.
+          </div>
+          <div class="button-group">
+            <button class="add-cart" onclick="addToCart(2)">Add to Cart</button>
+            <button class="buy-now" onclick="buyNow(2)">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-product-id="3">
+        <div class="slider" id="slider-3">
+          <img src="https://i.imgur.com/AN9xIF5.jpg" alt="Trident Pendant" />
+          <img src="https://i.imgur.com/Ig6f72J.jpg" alt="Trident Pendant On Model" style="display:none" />
+          <div class="slider-buttons">
+            <button onclick="slidePrev(3)">&#10094;</button>
+            <button onclick="slideNext(3)">&#10095;</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Distinctive Trident Pendant Necklace</div>
+          <div class="price-offer">
+            <div class="price">₹599</div>
+            <div class="discount">30% OFF</div>
+          </div>
+          <div class="coupon-code">Use Code: NEW100</div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9734;&#9734;</div>
+          <div class="product-description">
+            Command attention with this striking trident pendant necklace. Designed for strength and sophistication, it combines lasting durability with a style that turns heads in any setting.
+          </div>
+          <div class="button-group">
+            <button class="add-cart" onclick="addToCart(3)">Add to Cart</button>
+            <button class="buy-now" onclick="buyNow(3)">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Cart -->
+  <section id="cart">
+    <h2>Your Cart</h2>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="total-amount" id="total-amount">Total: ₹0</div>
+
+    <!-- Payment UI -->
+    <div id="payment" style="display:none;">
+      <h3>Payment Options</h3>
+      <div class="payment-methods">
+        <div class="payment-option" onclick="selectPayment('UPI')" id="pay-upi">UPI</div>
+        <div class="payment-option" onclick="selectPayment('Card')" id="pay-card">Card Payment</div>
+        <div class="payment-option" onclick="selectPayment('COD')" id="pay-cod">Cash On Delivery (COD)</div>
+      </div>
+      <button style="margin-top: 1rem; padding: 0.8rem 2rem; font-weight:700; background: var(--yellow); border:none; border-radius:10px; cursor:pointer;"
+        onclick="makePayment()">
+        Pay Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Customer Feedback -->
+  <section id="reviews">
+    <h2>Customer Reviews</h2>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-header"><span>Rohan Sharma</span><span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+        <div class="review-text">Amazing quality! The pendants look classy and feel very durable. Highly recommend.</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><span>Sneha Patel</span><span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></div>
+        <div class="review-text">Stylish and perfect for gifting. The design is unique, and customer service was excellent.</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><span>Aditya Singh</span><span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+        <div class="review-text">Great value for money! The chain is sturdy and the pendant shines just right for everyday wear.</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><span>Priya Mehta</span><span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+        <div class="review-text">Loved the glow and design. It enhances every outfit. Fast delivery and safe packaging too.</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><span>Karan Verma</span><span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></div>
+        <div class="review-text">Really premium feel and the discount coupon was a bonus! Buying again for sure.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Integration -->
+  <section id="instagram">
+    <a href="https://instagram.com/unsoberdbam" target="_blank" rel="noopener">
+      <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="instagram" class="svg-inline--fa fa-instagram fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-115 51.5-115 115.1 0 63.6 51.4 115.1 115 115.1s115-51.5 115-115.1c0-63.6-51.4-115.1-115-115.1zm0 190.8c-41.8 0-75.9-34.1-75.9-75.7 0-41.8 34.1-75.9 75.9-75.9 41.8 0 75.9 34.1 75.9 75.9 0 41.7-34.1 75.7-75.9 75.7zm146.4-194.3c0 14.9-12 26.9-26.9 26.9-14.9 0-26.9-12-26.9-26.9s12-26.9 26.9-26.9c14.9 0 26.9 12 26.9 26.9zM398.8 152c-3.7-55.2-31.1-104.7-90-135.8-58.8-31.1-131.4-35.6-197.1 0-55 28.5-90.7 77-91.3 132.5-.2 12.5-1.4 27.6 0 42.8 2.2 29.7 9.8 56.5 23.2 79.6H0V508h448V231h-49.8c13.4-23.1 20.9-49.9 23.2-79.6.6-14.3.4-30-1-42.6zm-131.7 215.1c-42 0-75.9-34-75.9-75.7 0-41.8 34-75.9 75.9-75.9 41.8 0 75.7 34 75.7 75.9 0 41.7-33.8 75.7-75.7 75.7z"></path></svg>
+      @unsoberdbam
+    </a>
+  </section>
+
+  <!-- Settings -->
+  <section id="settings">
+    <h2>Settings</h2>
+    <ul class="settings-list">
+      <li>Profile</li>
+      <li>Orders</li>
+      <li>Logout</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  &copy; 2024 Playboy Accessories. All Rights Reserved.
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({behavior: "smooth"});
+  }
+
+  // Navbar glow on scroll
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 50){
+      document.getElementById('header').classList.add('scrolled');
+    } else {
+      document.getElementById('header').classList.remove('scrolled');
+    }
+  });
+
+  // Image slider logic
+  const sliders = {
+    1: {index:0},
+    2: {index:0},
+    3: {index:0},
+  };
+
+  function slideNext(id) {
+    const slider = document.getElementById('slider-'+id);
+    const imgs = slider.querySelectorAll('img');
+    sliders[id].index = (sliders[id].index + 1) % imgs.length;
+    changeSlide(id);
+  }
+  function slidePrev(id) {
+    const slider = document.getElementById('slider-'+id);
+    const imgs = slider.querySelectorAll('img');
+    sliders[id].index = (sliders[id].index - 1 + imgs.length) % imgs.length;
+    changeSlide(id);
+  }
+  function changeSlide(id) {
+    const slider = document.getElementById('slider-'+id);
+    const imgs = slider.querySelectorAll('img');
+    imgs.forEach((img,i) => {
+      img.style.display = (i===sliders[id].index) ? 'block' : 'none';
+    });
+  }
+
+  // Cart system
+  let cart = {};
+
+  function addToCart(productId) {
+    cart[productId] = cart[productId] ? cart[productId] + 1 : 1;
+    updateCartUI();
+  }
+  function updateCartUI() {
+    const cartContainer = document.getElementById('cart-items');
+    cartContainer.innerHTML = "";
+    let total = 0;
+    const price = 599;
+    if(Object.keys(cart).length === 0) {
+      cartContainer.innerHTML = '<p>Your cart is empty.</p>';
+      document.getElementById('total-amount').innerText = 'Total: ₹0';
+      document.getElementById('payment').style.display = 'none';
+      return;
+    }
+    for(const id in cart){
+      let prodName = '';
+      if(id == 1) prodName = 'Elegant Black Pendant Necklace';
+      else if(id == 2) prodName = 'Premium Octagonal Pendant Chain';
+      else if(id == 3) prodName = 'Distinctive Trident Pendant Necklace';
+
+      const qty = cart[id];
+      total += qty * price;
+
+      const item = document.createElement('div');
+      item.className = 'cart-item';
+      let imageSrc = '';
+      if(id == 1) imageSrc = 'https://i.imgur.com/fDxt6db.jpg';
+      else if(id == 2) imageSrc = 'https://i.imgur.com/KPbVxaS.jpg';
+      else if(id == 3) imageSrc = 'https://i.imgur.com/AN9xIF5.jpg';
+
+      item.innerHTML = `
+        <img src="${imageSrc}" alt="${prodName}" />
+        <div class="cart-item-details">
+          <div class="cart-item-name">${prodName}</div>
+          <div>₹${price} x 
+            <span class="quantity-display">${qty}</span>
+            <div class="quantity-control">
+              <button onclick="decreaseQty(${id})">-</button>
+              <button onclick="increaseQty(${id})">+</button>
+              <button onclick="removeFromCart(${id})" style="background: #ff3b3b; color: #fff; margin-left: 10px; padding: 0.1rem 0.4rem; border-radius:5px;">x</button>
+            </div>
+          </div>
+        </div>
+      `;
+      cartContainer.appendChild(item);
+    }
+    document.getElementById('total-amount').innerText = 'Total: ₹' + total;
+    document.getElementById('payment').style.display = 'block';
+  }
+
+  function increaseQty(id) {
+    cart[id]++;
+    updateCartUI();
+  }
+  function decreaseQty(id) {
+    if(cart[id] > 1){
+      cart[id]--;
+    } else {
+      delete cart[id];
+    }
+    updateCartUI();
+  }
+  function removeFromCart(id) {
+    delete cart[id];
+    updateCartUI();
+  }
+
+  // Buy Now function: Scrolls to Cart section and adds product
+  function buyNow(id) {
+    cart = {}; // Clear cart
+    cart[id] = 1; // Add the chosen product only
+    updateCartUI();
+    scrollToSection('cart');
+  }
+
+  // Payment gateway demo logic
+  let selectedPayment = null;
+  function selectPayment(method) {
+    selectedPayment = method;
+    const options = document.querySelectorAll('.payment-option');
+    options.forEach(opt => opt.classList.remove('active'));
+    if(method === 'UPI') document.getElementById('pay-upi').classList.add('active');
+    else if(method === 'Card') document.getElementById('pay-card').classList.add('active');
+    else if(method === 'COD') document.getElementById('pay-cod').classList.add('active');
+  }
+  function makePayment() {
+    if(!selectedPayment) {
+      alert('Please select a payment method.');
+      return;
+    }
+    alert(`Payment method selected: ${selectedPayment}\n(This is a demo UI)`);
+  }
+
+  // Initial cart UI setup
+  updateCartUI();
+
+</script>
+</body>
+</html>
